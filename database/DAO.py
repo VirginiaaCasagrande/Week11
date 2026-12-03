@@ -25,7 +25,7 @@ class DAO:
     def read_all_collaborations(dizionario_autori):
         conn = DBConnect.get_connection()
         cursor = conn.cursor(dictionary = True)
-        query = """select a1.author_id as id1, a2.author_id as id2, count (*) as p
+        query = """select a1.author_id as id1, a2.author_id as id2, count(*) as p
                     from authorship a1, authorship a2
                     where a1.publication_id = a2.publication_id
                     and a1.author_id < a2.author_id
@@ -35,9 +35,9 @@ class DAO:
 
         result = []
         for row in cursor:
-            autore1 = dizionario_autori[row['i1d']]
+            autore1 = dizionario_autori[row['id1']]
             autore2 = dizionario_autori[row['id2']]
             c = Collaboration(autore1, autore2, row['p'])
-            result.append(row)
+            result.append(c)
 
         return result
